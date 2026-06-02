@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Fitness Tracker</p>
+        <h1>FitTrack</h1>
+        <p class="subtitle">Monitor daily workouts, steps, calories and weekly progress.</p>
+      </div>
+      <div class="header-badge">Local data saved automatically</div>
+    </header>
+
+    <main>
+      <section class="summary-grid">
+        <article class="stat-card">
+          <span class="stat-label">Today’s Steps</span>
+          <h2 id="todaySteps">0</h2>
+          <div class="progress-wrap">
+            <span class="progress-label">Goal: 10,000</span>
+            <div class="progress-bar"><div id="stepsProgress" class="progress-fill"></div></div>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Calories Burned</span>
+          <h2 id="todayCalories">0</h2>
+          <div class="progress-wrap">
+            <span class="progress-label">Goal: 500</span>
+            <div class="progress-bar"><div id="caloriesProgress" class="progress-fill accent"></div></div>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Workouts Logged</span>
+          <h2 id="todayWorkouts">0</h2>
+          <div class="progress-wrap">
+            <span class="progress-label">Goal: 3</span>
+            <div class="progress-bar"><div id="workoutsProgress" class="progress-fill highlight"></div></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <h2>Weekly Summary</h2>
+          <p>Recent totals for steps, calories and workouts.</p>
+        </div>
+        <div class="weekly-graph" id="weeklyGraph"></div>
+      </section>
+
+      <section class="activity-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Log a Fitness Activity</h2>
+            <p>Add workout time, exercise type, calories burned and optional steps.</p>
+          </div>
+          <button id="resetButton" class="secondary-button">Reset Data</button>
+        </div>
+
+        <form id="activityForm" class="activity-form">
+          <div class="form-row">
+            <label for="activityDate">Date</label>
+            <input type="date" id="activityDate" required />
+          </div>
+          <div class="form-row">
+            <label for="activityType">Exercise Type</label>
+            <select id="activityType" required>
+              <option value="Walking">Walking</option>
+              <option value="Running">Running</option>
+              <option value="Cycling">Cycling</option>
+              <option value="Gym">Gym</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="duration">Duration (mins)</label>
+            <input type="number" id="duration" min="1" placeholder="30" required />
+          </div>
+          <div class="form-row">
+            <label for="calories">Calories Burned</label>
+            <input type="number" id="calories" min="0" placeholder="250" required />
+          </div>
+          <div class="form-row">
+            <label for="steps">Steps (optional)</label>
+            <input type="number" id="steps" min="0" placeholder="1200" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-button">Save Activity</button>
+            <span class="form-note">All entries are stored in your browser’s local storage.</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="log-panel">
+        <div class="panel-header">
+          <h2>Activity Log</h2>
+          <p>See entries sorted by most recent.</p>
+        </div>
+        <div class="log-list" id="activityLog"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
